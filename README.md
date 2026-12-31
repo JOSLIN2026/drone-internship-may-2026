@@ -1,174 +1,38 @@
-# DIY ESP32 Drone Controller & Flight Controller Learning Journey
+![Drone Workshop · ESP32 flight control](.github/board.svg)
 
-A 4-day hands-on learning project focused on understanding drone hardware, ESP32-based flight controllers, Betaflight configuration, ESCs, motors, and open-source drone firmware.
+[**Flight log**](logs/Day5.md) · [Controller](logs/CIRCUIT_DRONE2.jpeg) · [Transmitter](logs/CIRCUIT_DRONE4.jpeg) · [Profile](https://github.com/JOSLIN2026)
 
----
+Our team assembled an F450 quadcopter with an ESP32 flight controller during a Nuke Labs internship at Government Engineering College Thrissur. These are my five daily logs, bench photos and test results from May 2026.
 
-# Project Goal
+<p align="center">
+  <a href="logs/CIRCUIT_DRONE2.jpeg"><img src="logs/CIRCUIT_DRONE2.jpeg" width="48%" alt="ESP32 flight controller mounted on perfboard"></a>
+  <a href="logs/CIRCUIT_DRONE4.jpeg"><img src="logs/CIRCUIT_DRONE4.jpeg" width="48%" alt="Handheld transmitter with its case open and joystick wiring visible"></a>
+</p>
 
-The main goal of this project is to deeply understand:
+## Why did only three motors spin?
 
-* Drone hardware architecture
-* Flight controller systems
-* ESC and brushless motor working
-* Power distribution in drones
-* Betaflight configuration
-* ESP32-based open-source flight controller development
+The fourth motor ran normally when we tested its electronic speed controller (ESC) with a servo tester. That narrowed the search to the signal from the flight controller. On our board, moving the output from **GPIO 25 to GPIO 26** restored the motor.
 
-This repository contains notes, documentation, hardware references, simulations, images, and learning progress collected during practical sessions.
+We later lost two ESP32 boards. The cause remained uncertain. Another team lent us a working flight controller, and our quadcopter took off successfully. [Day 5](logs/Day5.md) records the tests and the final flight.
 
----
+## Workshop log
 
-# What I Learned
+| Day | What we worked on |
+| --- | --- |
+| [1 · Architecture](logs/Day1.md) | How the flight controller, radio, motors and ESCs work together. |
+| [2 · Flight dynamics](logs/Day2.md) | Thrust, sensor fusion and the controller circuit. |
+| [3 · Firmware](logs/Day3.md) | Continuity checks, ESP-FC flashing, Betaflight and transmitter assembly. |
+| [4 · Power](logs/Day4.md) | The F450 power distribution board, ESC internals, batteries and motors. |
+| [5 · Debugging](logs/Day5.md) | The stalled motor, failed boards and first flight. |
 
-## Day 1
+## Hardware and references
 
-* Basic drone architecture
-* Components of a quadcopter
-* Introduction to flight controllers
-* ESC basics
-* Brushless motors
-* Drone communication systems
+The build used an ESP32 LOLIN32, an MPU6050 motion sensor, A2212 1000 KV brushless motors, SimonK 30 A ESCs and a joystick transmitter. We used the open-source [ESP-FC firmware by rtlopez and contributors](https://github.com/rtlopez/esp-fc) and Betaflight Configurator.
 
-![DRONE ARCHITECTURE](logs/BETAFLIGHT.jpeg)
+- **Bench photos** · [Solder side](logs/CIRCUIT_DRONE.jpeg) and [transmitter assembly](logs/CIRCUIT_DRONE3.jpeg)
+- **Betaflight** · [Setup](logs/BETAFLIGHT.jpeg) and [receiver channels](logs/BETA_RECIVER.jpeg)
+- **Motor theory** · [Back EMF in a brushless motor](BACKEMF.md)
 
-## Day 2
+**Bench safety** · Remove propellers for motor tests. Check wiring and battery polarity before applying power and follow the battery manufacturer’s handling instructions.
 
-* ESP32 transmitter design
-* Joystick connections
-* Channel mapping
-* NRF24 communication basics
-* Hardware pin configuration
-* RC channel structure
-
-![FLIGHT CONTROLLER](logs/CIRCUIT_DRONE.jpeg)
-
-## Day 3
-
-* Betaflight setup and configuration
-* Receiver mapping
-* Motor configuration
-* Calibration concepts
-* Sensor understanding
-* Flight controller workflow
-
-![Transmitter Diagram](logs/CIRCUIT_DRONE4.jpeg)
-
-## Day 4
-
-* F450 drone frame structure
-* Power Distribution Board (PDB)
-* ESC internal architecture
-* MOSFETs and gate driving
-* BEC (Battery Elimination Circuit)
-* Back EMF in brushless motors
-* XT60 connectors
-* Li-ion vs LiPo batteries
-* ESC calibration using servo tester
-* Betaflight motor testing
-* Safety precautions while testing drones
-
-![BETAFLIGHT](logs/BETAFLIGHT.jpeg)
-
----
-
-# Hardware Used
-
-* ESP32 LOLIN32
-* MPU6050
-* F450 Drone Frame
-* A2212 1000KV Brushless Motors
-* SimonK 30A ESC
-* XT60 Connector
-* Joysticks
-* Li-ion Battery Pack
-* Betaflight Configurator
-
----
-
-# Open Source Flight Controller Used
-
-This project was inspired and supported by the open-source project:
-
-## ESP-FC
-
-An ESP32-based open-source flight controller firmware project.
-
-### Repository
-
-[ESP-FC GitHub Repository](https://github.com/rtlopez/esp-fc?utm_source=chatgpt.com)
-
-### Features
-
-* ESP32 flight controller firmware
-* Betaflight compatible
-* Supports MPU6050 / MPU9250
-* Supports DSHOT protocols
-* Supports SBUS / CRSF / IBUS receivers
-* WiFi + ESP-NOW support
-* Blackbox logging
-* PID tuning
-* RPM filtering
-* Open-source and customizable
-
-### Credits
-
-Huge respect to the contributors and maintainers of the ESP-FC project for making open-source drone development accessible for students and hobbyists.
-
----
-
-# Software Used
-
-* Betaflight Configurator
-* ESP Tool
-* GitHub
-
----
-
-# Repository Contents
-
-* Documentation
-* Hardware images
-* Wiring references
-* Betaflight screenshots
-* ESP32 transmitter configuration
-* Drone assembly references
-* Learning notes
-
----
-
-# Important Safety Notes
-
-* Always remove propellers while testing motors
-* Double-check polarity before connecting batteries
-* Never short XT60 terminals
-* Test ESCs carefully
-* Verify motor direction before flight
-* Use proper LiPo safety practices
-
----
-
-# Future Plans
-
-* Build custom ESP32 flight controller PCB
-* Implement telemetry system
-* Add GPS support
-* Build long-range communication
-* Learn PID tuning deeply
-* Develop custom drone firmware features
-
----
-
-# Status
-
-Learning & Development Phase 🚀
-
----
-
-# Author
-
-Joslin Joseph
-
-IoT | Embedded Systems | Drone Systems | PCB Design | ESP32 Development
-
----
+My next design goal is a custom controller PCB with accessible test points for each motor signal.
